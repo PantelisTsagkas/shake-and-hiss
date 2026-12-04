@@ -4,7 +4,11 @@
 
 Physical random numbers in the browser. Shake your phone or let the microphone listen to its own background hiss, and the app turns that sensor noise into dice rolls, coin flips, numbers in a range, or a password.
 
-Live: https://shake-and-hiss.vercel.app
+**[Try it live: shake-and-hiss.vercel.app](https://shake-and-hiss.vercel.app)**. One static HTML file, no build step, no backend.
+
+<p align="center">
+  <img src="docs/demo.gif" alt="Pressing Listen to the hiss: the mic collects about 2 seconds of noise and the die lands on a result" width="360">
+</p>
 
 ## How it works
 
@@ -16,17 +20,27 @@ Live: https://shake-and-hiss.vercel.app
 
 Nothing leaves the device. The "Nerd stats" panel shows the histogram, entropy estimates, a 1,000-dice chi-squared fairness test (raw vs hashed), and lets you download the raw samples as CSV.
 
+<p align="center">
+  <img src="docs/nerd-stats.png" alt="Nerd stats panel: symbol histogram, entropy estimates and a 1,000-dice chi-squared fairness test" width="320">
+</p>
+
 ## Devices
 
 Phones get two buttons: **Shake** and **Listen**. Laptops and desktops (no touch screen, so no motion events) get **Listen to the hiss** as the only main action.
+
+<p align="center">
+  <img src="docs/phone.png" alt="Phone layout with Shake and Listen buttons, showing a number between 1 and 100" width="300">
+</p>
 
 ## Structure
 
 - `index.html`: the whole app (markup, styles, browser code)
 - `stats.js`: pure statistics helpers (entropy estimates, crediting, chi-squared), no browser APIs
+- `og.png`: link preview image for social sharing (deployed with the site)
+- `docs/`: README screenshots and demo GIF, captured from the real app with real microphone noise (not deployed)
 
 ## Deploy
 
-Static site on Vercel, no build step. The GitHub repo is connected to the Vercel project: every push to `main` deploys to production, and other branches get preview URLs. `.vercelignore` limits the upload to `index.html` and `stats.js`.
+Static site on Vercel, no build step. The GitHub repo is connected to the Vercel project: every push to `main` deploys to production, and other branches get preview URLs. `.vercelignore` limits the upload to `index.html`, `stats.js` and `og.png`.
 
 Manual fallback: `vercel --prod` from a linked checkout.
